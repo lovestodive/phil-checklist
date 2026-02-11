@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phil's Daily Checklist — Dr. B Care</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #232735;
+  --surface3: #2c3040;
+  --border: #353a4a;
+  --text: #e8eaf0;
+  --text-dim: #8b90a5;
+  --text-muted: #5d6278;
+  --teal: #2dd4bf;
+  --teal-dim: #0d9488;
+  --teal-bg: rgba(45,212,191,0.08);
+  --teal-border: rgba(45,212,191,0.2);
+  --orange: #fb923c;
+  --orange-bg: rgba(251,146,60,0.1);
+  --orange-border: rgba(251,146,60,0.25);
+  --red: #f87171;
+  --red-bg: rgba(248,113,113,0.1);
+  --red-border: rgba(248,113,113,0.25);
+  --green: #4ade80;
+  --green-bg: rgba(74,222,128,0.1);
+  --yellow: #fbbf24;
+  --yellow-bg: rgba(251,191,36,0.1);
+  --blue: #60a5fa;
+  --blue-bg: rgba(96,165,250,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: -0.3px;
+}
+
+.header-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.header-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: var(--surface3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal-dim), var(--teal));
+  border-radius: 3px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+.progress-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--teal);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* ── Main ── */
+.main-content {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px 16px 120px;
+}
+
+/* ── Clock In/Out Card ── */
+.clock-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.clock-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.clock-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.clock-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clock-btn.clock-in {
+  background: linear-gradient(135deg, var(--teal-dim), var(--teal));
+  color: #0f1117;
+}
+
+.clock-btn.clock-out {
+  background: linear-gradient(135deg, #dc2626, #f87171);
+  color: white;
+}
+
+.clock-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+.clock-btn:active { transform: translateY(0); }
+.clock-btn:disabled { opacity: 0.4; cursor: default; transform: none; filter: none; }
+
+.clock-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.clock-time-item {
+  text-align: center;
+}
+
+.clock-time-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.clock-time-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+/* ── Breakfast Meeting Toggle ── */
+.meeting-toggle {
+  background: var(--orange-bg);
+  border: 1px solid var(--orange-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.meeting-toggle:hover { border-color: var(--orange); }
+
+.meeting-toggle-switch {
+  width: 48px;
+  height: 26px;
+  background: var(--surface3);
+  border-radius: 13px;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.meeting-toggle-switch.active {
+  background: var(--orange);
+}
+
+.meeting-toggle-switch::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s;
+}
+
+.meeting-toggle-switch.active::after {
+  transform: translateX(22px);
+}
+
+.meeting-toggle-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--orange);
+}
+
+.meeting-toggle-sub {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* ── Timer ── */
+.timer-bar {
+  background: var(--surface);
+  border: 1px solid var(--teal-border);
+  border-radius: 12px;
+  padding: 14px 20px;
+  margin-bottom: 16px;
+  display: none;
+  align-items: center;
+  gap: 12px;
+}
+
+.timer-bar.visible { display: flex; }
+
+.timer-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.timer-info { flex: 1; }
+
+.timer-label {
+  font-size: 12px;
+  color: var(--teal);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.timer-countdown {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  color: var(--text);
+}
+
+.timer-countdown.warning { color: var(--orange); }
+.timer-countdown.danger { color: var(--red); animation: pulse 1s infinite; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ── Sections ── */
+.checklist-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.checklist-section.locked {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.checklist-section.completed {
+  border-color: var(--teal-border);
+}
+
+.section-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.section-header:hover { background: var(--surface2); }
+
+.section-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.checklist-section.active .section-number {
+  background: var(--teal);
+  color: var(--bg);
+}
+
+.checklist-section.completed .section-number {
+  background: var(--green);
+  color: var(--bg);
+}
+
+.section-title-area { flex: 1; }
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.section-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.section-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.section-chevron {
+  color: var(--text-muted);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.section-chevron.open { transform: rotate(180deg); }
+
+.section-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.section-body.open {
+  max-height: 2000px;
+}
+
+.section-body-inner {
+  padding: 0 20px 16px;
+}
+
+.section-note {
+  background: var(--yellow-bg);
+  border-left: 3px solid var(--yellow);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  color: var(--yellow);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+/* ── Checklist Items ── */
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(53,58,74,0.5);
+}
+
+.check-item:last-child { border-bottom: none; }
+
+.check-box {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  margin-top: 1px;
+}
+
+.check-box:hover { border-color: var(--teal); }
+
+.check-box.checked {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
+.check-box.checked::after {
+  content: '✓';
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.check-item.done .check-label {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-muted);
+}
+
+.check-label {
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+  flex: 1;
+  line-height: 1.5;
+}
+
+.check-label .sub-note {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 2px;
+  font-style: italic;
+}
+
+/* ── Supply Alert Button ── */
+.supply-alert-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--red-bg);
+  border: 1px solid var(--red-border);
+  color: var(--red);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-left: 34px;
+  margin-bottom: 6px;
+}
+
+.supply-alert-btn:hover { background: rgba(248,113,113,0.2); }
+
+/* ── Driving Section ── */
+.driving-trigger {
+  background: var(--blue-bg);
+  border: 1px solid rgba(96,165,250,0.2);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.driving-trigger:hover { border-color: var(--blue); }
+
+.driving-trigger-icon { font-size: 24px; }
+
+.driving-trigger-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.driving-trigger-sub {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* ── Floating Alert Button ── */
+.floating-alert {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dc2626, var(--red));
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 20px rgba(248,113,113,0.4);
+  transition: all 0.2s;
+  z-index: 90;
+}
+
+.floating-alert:hover { transform: scale(1.1); }
+
+/* ── Notes Section ── */
+.notes-area {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+
+.notes-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+
+.notes-input {
+  width: 100%;
+  min-height: 80px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.notes-input::placeholder { color: var(--text-muted); }
+
+/* ── Modal ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.visible {
+  display: flex;
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 400px;
+  width: 100%;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.modal-text {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.modal-input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.modal-input::placeholder { color: var(--text-muted); }
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.modal-btn.cancel {
+  background: var(--surface3);
+  color: var(--text-dim);
+}
+
+.modal-btn.confirm {
+  background: var(--teal);
+  color: var(--bg);
+}
+
+.modal-btn.alert-confirm {
+  background: var(--red);
+  color: white;
+}
+
+.modal-btn:hover { filter: brightness(1.1); }
+
+/* ── History ── */
+.history-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-dim);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-bottom: 12px;
+}
+
+.history-btn:hover { border-color: var(--text-muted); color: var(--text); }
+
+.history-panel {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+.history-panel.visible { display: block; }
+
+.history-day {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-day:last-child { border-bottom: none; }
+
+.history-day-date {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.history-day-times {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.history-day-status {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+/* ── Reset ── */
+.reset-btn {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 24px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.reset-btn:hover { border-color: var(--red); color: var(--red); }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .clock-display { font-size: 28px; }
+  .main-content { padding: 12px 12px 120px; }
+  .section-header { padding: 14px 16px; }
+  .section-body-inner { padding: 0 16px 14px; }
+}
+
+/* ── Section complete animation ── */
+.checklist-section.just-completed {
+  animation: sectionComplete 0.5s ease;
+}
+
+@keyframes sectionComplete {
+  0% { border-color: var(--border); }
+  50% { border-color: var(--green); box-shadow: 0 0 20px rgba(74,222,128,0.15); }
+  100% { border-color: var(--teal-border); }
+}
+
+/* ── Driving Checklist Modal ── */
+.driving-modal {
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.driving-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue);
+  margin: 16px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.driving-section-title:first-child { margin-top: 0; }
+
+/* ── Completed banner ── */
+.completed-banner {
+  display: none;
+  background: var(--green-bg);
+  border: 1px solid rgba(74,222,128,0.3);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.completed-banner.visible { display: block; }
+
+.completed-banner-icon { font-size: 32px; margin-bottom: 8px; }
+
+.completed-banner-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.completed-banner-sub {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="app-header">
+  <div class="header-top">
+    <div class="app-title">Phil's Daily Checklist</div>
+    <div class="header-date" id="headerDate"></div>
+  </div>
+  <div class="header-progress">
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <div class="progress-text" id="progressText">0%</div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+  <!-- Clock In/Out -->
+  <div class="clock-card" id="clockCard">
+    <div class="clock-card-title">Time Tracking</div>
+    <div class="clock-display" id="liveTime"></div>
+    <button class="clock-btn clock-in" id="clockInBtn" onclick="clockIn()">☀ Clock In — Start Your Day</button>
+    <div class="clock-times" id="clockTimes" style="display:none;">
+      <div class="clock-time-item">
+        <div class="clock-time-label">Arrived</div>
+        <div class="clock-time-value" id="arrivalTime">—</div>
+      </div>
+      <div class="clock-time-item">
+        <div class="clock-time-label">Elapsed</div>
+        <div class="clock-time-value" id="elapsedTime">—</div>
+      </div>
+      <div class="clock-time-item">
+        <div class="clock-time-label">Departed</div>
+        <div class="clock-time-value" id="departureTime">—</div>
+      </div>
+    </div>
+    <div class="clock-times" id="totalHoursRow" style="display:none;border-top:none;padding-top:4px;">
+      <div class="clock-time-item" style="width:100%;text-align:center;">
+        <div class="clock-time-label" style="color:var(--teal);">Total Hours Worked</div>
+        <div class="clock-time-value" id="totalHoursDisplay" style="font-size:20px;color:var(--teal);">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content shown after clock in -->
+  <div id="mainChecklist" style="display:none;">
+
+    <!-- Breakfast Meeting Toggle -->
+    <div class="meeting-toggle" onclick="toggleBreakfastMeeting()">
+      <div class="meeting-toggle-switch" id="meetingSwitch"></div>
+      <div>
+        <div class="meeting-toggle-text">Breakfast Meeting Before 11am?</div>
+        <div class="meeting-toggle-sub">If YES — skip breakfast prep, make coffee only</div>
+      </div>
+    </div>
+
+    <!-- 10-Minute Timer -->
+    <div class="timer-bar" id="timerBar">
+      <div class="timer-icon">⏱</div>
+      <div class="timer-info">
+        <div class="timer-label">First Tasks — 10 Minute Target</div>
+        <div class="timer-countdown" id="timerCountdown">10:00</div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: Car Check -->
+    <div class="checklist-section active" id="section-1" data-section="1">
+      <div class="section-header" onclick="toggleSection(1)">
+        <div class="section-number">1</div>
+        <div class="section-title-area">
+          <div class="section-title">Car Check</div>
+          <div class="section-subtitle">Very first thing — before anything else</div>
+        </div>
+        <div class="section-status" id="status-1">0/2</div>
+        <div class="section-chevron" id="chevron-1">▼</div>
+      </div>
+      <div class="section-body open" id="body-1">
+        <div class="section-body-inner">
+          <div class="section-note">⚡ Do this FIRST. Your whole day goes smoother starting here.</div>
+          <div class="check-item" data-section="1" data-index="0">
+            <div class="check-box" onclick="toggleCheck(1,0)"></div>
+            <div class="check-label" onclick="toggleCheck(1,0)">Check car battery — is it fully charged? If not, plug it in to charge now.
+              <span class="sub-note">Battery should always be at 100%</span>
+            </div>
+          </div>
+          <div class="check-item" data-section="1" data-index="1">
+            <div class="check-box" onclick="toggleCheck(1,1)"></div>
+            <div class="check-label" onclick="toggleCheck(1,1)">Check fuel tank — is it full? If not, text Rod immediately.
+              <span class="sub-note">Rod will handle fueling, just let him know</span>
+            </div>
+          </div>
+          <button class="supply-alert-btn" onclick="openSupplyAlert('Car needs fuel — tank is low')">🔴 Alert Rod — Fuel Needed</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: Clean TV Area -->
+    <div class="checklist-section locked" id="section-2" data-section="2">
+      <div class="section-header" onclick="toggleSection(2)">
+        <div class="section-number">2</div>
+        <div class="section-title-area">
+          <div class="section-title">Clean TV Area</div>
+          <div class="section-subtitle">Daily cleaning routine</div>
+        </div>
+        <div class="section-status" id="status-2">0/7</div>
+        <div class="section-chevron" id="chevron-2">▼</div>
+      </div>
+      <div class="section-body" id="body-2">
+        <div class="section-body-inner">
+          <div class="check-item" data-section="2" data-index="0">
+            <div class="check-box" onclick="toggleCheck(2,0)"></div>
+            <div class="check-label" onclick="toggleCheck(2,0)">Vacuum the TV area</div>
+          </div>
+          <div class="check-item" data-section="2" data-index="1">
+            <div class="check-box" onclick="toggleCheck(2,1)"></div>
+            <div class="check-label" onclick="toggleCheck(2,1)">Wet mop around the trays and chair area</div>
+          </div>
+          <div class="check-item" data-section="2" data-index="2">
+            <div class="check-box" onclick="toggleCheck(2,2)"></div>
+            <div class="check-label" onclick="toggleCheck(2,2)" id="vacuumSeat">Vacuum his seat
+              <span class="sub-note" id="vacuumSeatNote"></span>
+            </div>
+          </div>
+          <div class="check-item" data-section="2" data-index="3" id="lysolItem">
+            <div class="check-box" onclick="toggleCheck(2,3)"></div>
+            <div class="check-label" onclick="toggleCheck(2,3)">Lysol wipe down all trays
+              <span class="sub-note" id="lysolNote"></span>
+            </div>
+          </div>
+          <div class="check-item" data-section="2" data-index="4">
+            <div class="check-box" onclick="toggleCheck(2,4)"></div>
+            <div class="check-label" onclick="toggleCheck(2,4)">Clean off eating tray — throw away any trash</div>
+          </div>
+          <div class="check-item" data-section="2" data-index="5">
+            <div class="check-box" onclick="toggleCheck(2,5)"></div>
+            <div class="check-label" onclick="toggleCheck(2,5)">Wash out all nebulizer devices</div>
+          </div>
+          <div class="check-item" data-section="2" data-index="6">
+            <div class="check-box" onclick="toggleCheck(2,6)"></div>
+            <div class="check-label" onclick="toggleCheck(2,6)">Fill ALL nebulizer devices (4-5 total) — backups ready
+              <span class="sub-note">Make sure all are filled so there are always backups available</span>
+            </div>
+          </div>
+          <button class="supply-alert-btn" onclick="openSupplyAlert('Nebulizer supplies running low')">🔴 Alert Rod — Nebulizer Supply Low</button>
+          <button class="supply-alert-btn" onclick="openSupplyAlert('Lysol wipes running low')">🔴 Alert Rod — Lysol Wipes Low</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: Prepare Breakfast -->
+    <div class="checklist-section locked" id="section-3" data-section="3">
+      <div class="section-header" onclick="toggleSection(3)">
+        <div class="section-number">3</div>
+        <div class="section-title-area">
+          <div class="section-title" id="section3Title">Prepare Breakfast</div>
+          <div class="section-subtitle" id="section3Sub">Yogurt bowl with toppings</div>
+        </div>
+        <div class="section-status" id="status-3">0/7</div>
+        <div class="section-chevron" id="chevron-3">▼</div>
+      </div>
+      <div class="section-body" id="body-3">
+        <div class="section-body-inner" id="breakfastItems">
+          <div class="check-item" data-section="3" data-index="0">
+            <div class="check-box" onclick="toggleCheck(3,0)"></div>
+            <div class="check-label" onclick="toggleCheck(3,0)">Get white bowl and small spoon</div>
+          </div>
+          <div class="check-item" data-section="3" data-index="1">
+            <div class="check-box" onclick="toggleCheck(3,1)"></div>
+            <div class="check-label" onclick="toggleCheck(3,1)">Put yogurt in the bottom of the bowl</div>
+          </div>
+          <div class="check-item" data-section="3" data-index="2">
+            <div class="check-box" onclick="toggleCheck(3,2)"></div>
+            <div class="check-label" onclick="toggleCheck(3,2)">Pour grape nuts over the yogurt</div>
+          </div>
+          <div class="check-item" data-section="3" data-index="3">
+            <div class="check-box" onclick="toggleCheck(3,3)"></div>
+            <div class="check-label" onclick="toggleCheck(3,3)">Slice banana & wash blueberries — add both on top</div>
+          </div>
+          <div class="check-item" data-section="3" data-index="4">
+            <div class="check-box" onclick="toggleCheck(3,4)"></div>
+            <div class="check-label" onclick="toggleCheck(3,4)">Add spoonful of peanut butter & drizzle honey
+              <span class="sub-note">⚠ When honey is at 25% — alert Rod to reorder</span>
+            </div>
+          </div>
+          <button class="supply-alert-btn" onclick="openSupplyAlert('Honey is getting low — about 25% left')">🔴 Alert Rod — Honey Low (25%)</button>
+          <div class="check-item" data-section="3" data-index="5">
+            <div class="check-box" onclick="toggleCheck(3,5)"></div>
+            <div class="check-label" onclick="toggleCheck(3,5)">Add whole milk to the bowl</div>
+          </div>
+          <div class="check-item" data-section="3" data-index="6">
+            <div class="check-box" onclick="toggleCheck(3,6)"></div>
+            <div class="check-label" onclick="toggleCheck(3,6)">Place on tray with 3 paper towels together (folded/shown neatly)</div>
+          </div>
+          <button class="supply-alert-btn" onclick="openSupplyAlert('')">🔴 Alert Rod — Other Supply Low</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: Make Coffee -->
+    <div class="checklist-section locked" id="section-4" data-section="4">
+      <div class="section-header" onclick="toggleSection(4)">
+        <div class="section-number">4</div>
+        <div class="section-title-area">
+          <div class="section-title">Make Coffee</div>
+          <div class="section-subtitle">Start before vitamins, finish after</div>
+        </div>
+        <div class="section-status" id="status-4">0/4</div>
+        <div class="section-chevron" id="chevron-4">▼</div>
+      </div>
+      <div class="section-body" id="body-4">
+        <div class="section-body-inner">
+          <div class="section-note">☕ Start the coffee mix first, then go do vitamins. Come back to finish.</div>
+          <div class="check-item" data-section="4" data-index="0">
+            <div class="check-box" onclick="toggleCheck(4,0)"></div>
+            <div class="check-label" onclick="toggleCheck(4,0)">One scoop coffee powder + half mixer of bottled water → shake & set down to settle
+              <span class="sub-note">Now go do vitamins/orange cup (Section 5), then come back</span>
+            </div>
+          </div>
+          <div class="check-item" data-section="4" data-index="1">
+            <div class="check-box" onclick="toggleCheck(4,1)"></div>
+            <div class="check-label" onclick="toggleCheck(4,1)">After vitamins are done: shake coffee vigorously again, pour into mug</div>
+          </div>
+          <div class="check-item" data-section="4" data-index="2">
+            <div class="check-box" onclick="toggleCheck(4,2)"></div>
+            <div class="check-label" onclick="toggleCheck(4,2)">Fill to 80% with coconut milk from fridge, add 4-6 ice cubes</div>
+          </div>
+          <div class="check-item" data-section="4" data-index="3">
+            <div class="check-box" onclick="toggleCheck(4,3)"></div>
+            <div class="check-label" onclick="toggleCheck(4,3)">Put lid on mug and place on tray</div>
+          </div>
+          <button class="supply-alert-btn" onclick="openSupplyAlert('Coffee powder running low')">🔴 Alert Rod — Coffee Low</button>
+          <button class="supply-alert-btn" onclick="openSupplyAlert('Coconut milk running low')">🔴 Alert Rod — Coconut Milk Low</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: Vitamins & Orange Cup -->
+    <div class="checklist-section locked" id="section-5" data-section="5">
+      <div class="section-header" onclick="toggleSection(5)">
+        <div class="section-number">5</div>
+        <div class="section-title-area">
+          <div class="section-title">Vitamins & Orange Cup</div>
+          <div class="section-subtitle">Prepare between coffee steps</div>
+        </div>
+        <div class="section-status" id="status-5">0/4</div>
+        <div class="section-chevron" id="chevron-5">▼</div>
+      </div>
+      <div class="section-body" id="body-5">
+        <div class="section-body-inner">
+          <div class="section-note">📋 Do this after starting the coffee (Step 4.1), then go back to finish coffee.</div>
+          <div class="check-item" data-section="5" data-index="0">
+            <div class="check-box" onclick="toggleCheck(5,0)"></div>
+            <div class="check-label" onclick="toggleCheck(5,0)">Prepare small cups with 3 different vitamins — add water to the line & stir until dissolved</div>
+          </div>
+          <div class="check-item" data-section="5" data-index="1">
+            <div class="check-box" onclick="toggleCheck(5,1)"></div>
+            <div class="check-label" onclick="toggleCheck(5,1)">Take DRY orange cup — make sure it is completely dry</div>
+          </div>
+          <div class="check-item" data-section="5" data-index="2">
+            <div class="check-box" onclick="toggleCheck(5,2)"></div>
+            <div class="check-label" onclick="toggleCheck(5,2)">Add 1 scoop blue powder + 1 scoop Metamucil + a dry spoon — NO WATER
+              <span class="sub-note">Must stay dry until Dr. B is ready to use it</span>
+            </div>
+          </div>
+          <div class="check-item" data-section="5" data-index="3">
+            <div class="check-box" onclick="toggleCheck(5,3)"></div>
+            <div class="check-label" onclick="toggleCheck(5,3)">Place all on tray → Now go back and finish the coffee (Section 4)</div>
+          </div>
+          <button class="supply-alert-btn" onclick="openSupplyAlert('Vitamins running low')">🔴 Alert Rod — Vitamins Low</button>
+          <button class="supply-alert-btn" onclick="openSupplyAlert('Blue powder running low')">🔴 Alert Rod — Blue Powder Low</button>
+          <button class="supply-alert-btn" onclick="openSupplyAlert('Metamucil running low')">🔴 Alert Rod — Metamucil Low</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- READY BANNER -->
+    <div class="completed-banner" id="readyBanner">
+      <div class="completed-banner-icon">✅</div>
+      <div class="completed-banner-text">Morning Prep Complete!</div>
+      <div class="completed-banner-sub">You're ready to assist Dr. B. Continue with tasks below as the day unfolds.</div>
+    </div>
+
+    <!-- SECTION 6: After Dr. B Leaves Bedroom -->
+    <div class="checklist-section locked" id="section-6" data-section="6">
+      <div class="section-header" onclick="toggleSection(6)">
+        <div class="section-number">6</div>
+        <div class="section-title-area">
+          <div class="section-title">After Dr. B Is In His Chair</div>
+          <div class="section-subtitle">Once he has left the bedroom</div>
+        </div>
+        <div class="section-status" id="status-6">0/3</div>
+        <div class="section-chevron" id="chevron-6">▼</div>
+      </div>
+      <div class="section-body" id="body-6">
+        <div class="section-body-inner">
+          <div class="check-item" data-section="6" data-index="0">
+            <div class="check-box" onclick="toggleCheck(6,0)"></div>
+            <div class="check-label" onclick="toggleCheck(6,0)">Tidy up his bed sheets</div>
+          </div>
+          <div class="check-item" data-section="6" data-index="1">
+            <div class="check-box" onclick="toggleCheck(6,1)"></div>
+            <div class="check-label" onclick="toggleCheck(6,1)">Empty the trash in the bedroom</div>
+          </div>
+          <div class="check-item" data-section="6" data-index="2">
+            <div class="check-box" onclick="toggleCheck(6,2)"></div>
+            <div class="check-label" onclick="toggleCheck(6,2)">Empty bathroom trash, clean & wipe counter, place pill container on counter in basket in bedroom</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 7: After Vitamins/Orange Cup -->
+    <div class="checklist-section locked" id="section-7" data-section="7">
+      <div class="section-header" onclick="toggleSection(7)">
+        <div class="section-number">7</div>
+        <div class="section-title-area">
+          <div class="section-title">After Vitamins & Orange Cup Done</div>
+          <div class="section-subtitle">Once Dr. B has finished them</div>
+        </div>
+        <div class="section-status" id="status-7">0/2</div>
+        <div class="section-chevron" id="chevron-7">▼</div>
+      </div>
+      <div class="section-body" id="body-7">
+        <div class="section-body-inner">
+          <div class="check-item" data-section="7" data-index="0">
+            <div class="check-box" onclick="toggleCheck(7,0)"></div>
+            <div class="check-label" onclick="toggleCheck(7,0)">Pick up vitamin cups & orange cup — wash carefully</div>
+          </div>
+          <div class="check-item" data-section="7" data-index="1">
+            <div class="check-box" onclick="toggleCheck(7,1)"></div>
+            <div class="check-label" onclick="toggleCheck(7,1)">Dry them thoroughly and place on bathroom counter — ready for tomorrow</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Driving Checklist Trigger -->
+    <div class="driving-trigger" onclick="openDrivingChecklist()">
+      <div class="driving-trigger-icon">🚗</div>
+      <div>
+        <div class="driving-trigger-text">Open Driving Checklist</div>
+        <div class="driving-trigger-sub">Tap when going out — before leaving, at destination & returning</div>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="notes-area">
+      <div class="notes-title">📝 Daily Notes & Appointments</div>
+      <textarea class="notes-input" id="dailyNotes" placeholder="Write any notes, appointments scheduled, things to remember..." oninput="saveState()"></textarea>
+    </div>
+
+    <!-- Clock Out Section -->
+    <div class="clock-card" id="clockOutCard" style="margin-top:16px;">
+      <div class="clock-card-title">End of Day</div>
+      <button class="clock-btn clock-out" id="clockOutBtn" onclick="confirmClockOut()">🌙 Clock Out — End of Day</button>
+      <button class="clock-btn clock-in" id="restartBtn" onclick="confirmReset()" style="display:none;margin-top:10px;">🔄 Reset & Start New Day</button>
+      <div id="clockOutSummary" style="display:none;text-align:center;padding-top:12px;">
+        <div style="font-size:13px;color:var(--text-dim);">Day complete — hours texted to Rod</div>
+      </div>
+    </div>
+
+    <!-- History -->
+    <button class="history-btn" onclick="toggleHistory()">📋 View Past Days</button>
+    <div class="history-panel" id="historyPanel"></div>
+
+    <!-- Reset -->
+    <button class="reset-btn" onclick="confirmReset()">Reset Today's Checklist</button>
+
+  </div>
+</div>
+
+<!-- Floating Alert Button -->
+<button class="floating-alert" onclick="openSupplyAlert('')" title="Alert Rod — Low Supply">📲</button>
+
+<!-- Supply Alert Modal -->
+<div class="modal-overlay" id="supplyModal">
+  <div class="modal">
+    <div class="modal-title">📲 Text Rod — Supply Alert</div>
+    <div class="modal-text">What is running low or what does Rod need to know?</div>
+    <input class="modal-input" id="supplyMessage" placeholder="e.g., Honey is about 25% left...">
+    <div class="modal-buttons">
+      <button class="modal-btn cancel" onclick="closeSupplyModal()">Cancel</button>
+      <button class="modal-btn alert-confirm" onclick="sendSupplyAlert()">📱 Text Rod Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Clock Out Confirmation Modal -->
+<div class="modal-overlay" id="clockOutModal">
+  <div class="modal">
+    <div class="modal-title">🌙 End Your Day?</div>
+    <div class="modal-text">This will record your departure time and text today's hours to Rod. Make sure everything is done!</div>
+    <div class="modal-buttons">
+      <button class="modal-btn cancel" onclick="closeClockOutModal()">Not Yet</button>
+      <button class="modal-btn confirm" onclick="clockOut()">Yes, Clock Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- Driving Checklist Modal -->
+<div class="modal-overlay" id="drivingModal">
+  <div class="modal driving-modal">
+    <div class="modal-title">🚗 Driving Checklist</div>
+
+    <div class="driving-section-title">Before Leaving the House</div>
+    <div class="check-item" data-drive="0">
+      <div class="check-box" onclick="toggleDriveCheck(0)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(0)">Car charged & fuel tank full</div>
+    </div>
+    <div class="check-item" data-drive="1">
+      <div class="check-box" onclick="toggleDriveCheck(1)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(1)">Handicap sign in hand</div>
+    </div>
+    <div class="check-item" data-drive="2">
+      <div class="check-box" onclick="toggleDriveCheck(2)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(2)">Puffer bag with puffer in hand</div>
+    </div>
+    <div class="check-item" data-drive="3">
+      <div class="check-box" onclick="toggleDriveCheck(3)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(3)">Cane in hand</div>
+    </div>
+    <div class="check-item" data-drive="4">
+      <div class="check-box" onclick="toggleDriveCheck(4)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(4)">Wheelchair — do you need it?</div>
+    </div>
+    <div class="check-item" data-drive="5">
+      <div class="check-box" onclick="toggleDriveCheck(5)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(5)">Dr. B has his phone & hearing aids</div>
+    </div>
+    <div class="check-item" data-drive="6">
+      <div class="check-box" onclick="toggleDriveCheck(6)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(6)">Inventory what Dr. B is wearing — hat, jacket, anything removable</div>
+    </div>
+    <div class="check-item" data-drive="7">
+      <div class="check-box" onclick="toggleDriveCheck(7)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(7)">Ask Dr. B: "Is there anything else you need? Papers, etc.?"
+        <span class="sub-note">Ask every single time</span>
+      </div>
+    </div>
+
+    <div class="driving-section-title">Before Leaving a Meeting / Appointment</div>
+    <div class="check-item" data-drive="8">
+      <div class="check-box" onclick="toggleDriveCheck(8)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(8)">Does Dr. B need to use the restroom?</div>
+    </div>
+    <div class="check-item" data-drive="9">
+      <div class="check-box" onclick="toggleDriveCheck(9)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(9)">Dr. B has: phone, hat, jacket, everything he brought</div>
+    </div>
+    <div class="check-item" data-drive="10">
+      <div class="check-box" onclick="toggleDriveCheck(10)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(10)">Puffer bag in hand</div>
+    </div>
+    <div class="check-item" data-drive="11">
+      <div class="check-box" onclick="toggleDriveCheck(11)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(11)">Do you have everything you came with?</div>
+    </div>
+    <div class="check-item" data-drive="12">
+      <div class="check-box" onclick="toggleDriveCheck(12)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(12)">Did we schedule another appointment? Text Rod IMMEDIATELY to put on calendar
+        <span class="sub-note">Don't wait — text Rod the moment it's scheduled</span>
+      </div>
+    </div>
+    <button class="supply-alert-btn" style="margin-left:0;margin-top:8px;" onclick="openSupplyAlert('New appointment scheduled: ')">📲 Text Rod — New Appointment</button>
+
+    <div class="driving-section-title">When You Get Back</div>
+    <div class="check-item" data-drive="13">
+      <div class="check-box" onclick="toggleDriveCheck(13)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(13)">If using another car — transfer everything back to Dr. B's car
+        <span class="sub-note">Handicap plaque, cane, puffer bag, hats, etc.</span>
+      </div>
+    </div>
+    <div class="check-item" data-drive="14">
+      <div class="check-box" onclick="toggleDriveCheck(14)"></div>
+      <div class="check-label" onclick="toggleDriveCheck(14)">Charge car as needed</div>
+    </div>
+
+    <div class="modal-buttons" style="margin-top:20px;">
+      <button class="modal-btn cancel" onclick="closeDrivingModal()">Close</button>
+      <button class="modal-btn confirm" onclick="resetDrivingChecklist()">Reset Driving List</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ──
+const ROD_PHONE = '5625055600';
+
+// ── STATE ──
+let state = {
+  date: getTodayKey(),
+  clockedIn: false,
+  clockInTime: null,
+  clockOutTime: null,
+  breakfastMeeting: false,
+  timerStarted: false,
+  timerStartTime: null,
+  sections: {
+    1: [false, false],
+    2: [false, false, false, false, false, false, false],
+    3: [false, false, false, false, false, false, false],
+    4: [false, false, false, false],
+    5: [false, false, false, false],
+    6: [false, false, false],
+    7: [false, false]
+  },
+  sectionTimes: {},
+  driving: new Array(15).fill(false),
+  notes: ''
+};
+
+function getTodayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function loadState() {
+  const saved = localStorage.getItem('phil_checklist_' + getTodayKey());
+  if (saved) {
+    try {
+      state = JSON.parse(saved);
+      // Migrate old states
+      if (!state.sectionTimes) state.sectionTimes = {};
+    } catch(e) {}
+  }
+  // Auto-reset if date changed
+  if (state.date !== getTodayKey()) {
+    archiveDay();
+    resetState();
+  }
+}
+
+function saveState() {
+  const notesEl = document.getElementById('dailyNotes');
+  if (notesEl) state.notes = notesEl.value;
+  localStorage.setItem('phil_checklist_' + getTodayKey(), JSON.stringify(state));
+}
+
+function resetState() {
+  state = {
+    date: getTodayKey(),
+    clockedIn: false,
+    clockInTime: null,
+    clockOutTime: null,
+    breakfastMeeting: false,
+    timerStarted: false,
+    timerStartTime: null,
+    sections: {
+      1: [false, false],
+      2: [false, false, false, false, false, false, false],
+      3: [false, false, false, false, false, false, false],
+      4: [false, false, false, false],
+      5: [false, false, false, false],
+      6: [false, false, false],
+      7: [false, false]
+    },
+    sectionTimes: {},
+    driving: new Array(15).fill(false),
+    notes: ''
+  };
+  saveState();
+}
+
+function archiveDay() {
+  let history = JSON.parse(localStorage.getItem('phil_checklist_history') || '[]');
+  // Calculate total hours worked
+  let totalMs = 0;
+  if (state.clockInTime) {
+    const end = state.clockOutTime ? new Date(state.clockOutTime) : new Date();
+    totalMs = end - new Date(state.clockInTime);
+  }
+  const totalHours = (totalMs / 3600000).toFixed(1);
+  
+  history.unshift({
+    date: state.date,
+    clockIn: state.clockInTime,
+    clockOut: state.clockOutTime,
+    totalHours: totalHours,
+    completed: calcTotalProgress(),
+    notes: state.notes
+  });
+  // Keep last 60 days
+  if (history.length > 60) history = history.slice(0, 60);
+  localStorage.setItem('phil_checklist_history', JSON.stringify(history));
+}
+
+// ── CLOCK ──
+function updateLiveTime() {
+  const now = new Date();
+  const h = now.getHours();
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const s = String(now.getSeconds()).padStart(2, '0');
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 || 12;
+  document.getElementById('liveTime').textContent = `${h12}:${m}:${s} ${ampm}`;
+
+  // Update elapsed
+  if (state.clockedIn && state.clockInTime) {
+    const start = new Date(state.clockInTime);
+    const end = state.clockOutTime ? new Date(state.clockOutTime) : now;
+    const diff = end - start;
+    const hrs = Math.floor(diff / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    document.getElementById('elapsedTime').textContent = `${hrs}h ${mins}m`;
+    document.getElementById('totalHoursDisplay').textContent = `${(diff / 3600000).toFixed(1)} hrs`;
+    document.getElementById('totalHoursRow').style.display = 'flex';
+  }
+}
+
+function formatTime(dateStr) {
+  if (!dateStr) return '—';
+  const d = new Date(dateStr);
+  const h = d.getHours() % 12 || 12;
+  const m = String(d.getMinutes()).padStart(2, '0');
+  const ampm = d.getHours() >= 12 ? 'PM' : 'AM';
+  return `${h}:${m} ${ampm}`;
+}
+
+function clockIn() {
+  state.clockedIn = true;
+  state.clockInTime = new Date().toISOString();
+  state.timerStarted = true;
+  state.timerStartTime = Date.now();
+  saveState();
+  renderAll();
+}
+
+function confirmClockOut() {
+  document.getElementById('clockOutModal').classList.add('visible');
+}
+
+function closeClockOutModal() {
+  document.getElementById('clockOutModal').classList.remove('visible');
+}
+
+function clockOut() {
+  state.clockOutTime = new Date().toISOString();
+  saveState();
+  archiveDay();
+  closeClockOutModal();
+  renderAll();
+  
+  // Auto-text Rod with today's hours
+  const start = new Date(state.clockInTime);
+  const end = new Date(state.clockOutTime);
+  const diff = end - start;
+  const hrs = Math.floor(diff / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const totalHrs = (diff / 3600000).toFixed(1);
+  
+  const today = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dateStr = `${days[today.getDay()]}, ${months[today.getMonth()]} ${today.getDate()}`;
+  
+  const msg = `Phil's Time Report — ${dateStr}\nArrived: ${formatTime(state.clockInTime)}\nDeparted: ${formatTime(state.clockOutTime)}\nTotal: ${totalHrs} hours (${hrs}h ${mins}m)`;
+  const encoded = encodeURIComponent(msg);
+  
+  setTimeout(() => {
+    window.location.href = `sms:5625055600&body=${encoded}`;
+  }, 500);
+}
+
+// ── TIMER ──
+let timerInterval;
+function updateTimer() {
+  if (!state.timerStarted || !state.timerStartTime) return;
+  const elapsed = Math.floor((Date.now() - state.timerStartTime) / 1000);
+  const remaining = Math.max(0, 600 - elapsed); // 10 minutes
+  const mins = Math.floor(remaining / 60);
+  const secs = remaining % 60;
+  const el = document.getElementById('timerCountdown');
+  el.textContent = `${mins}:${String(secs).padStart(2, '0')}`;
+
+  el.className = 'timer-countdown';
+  if (remaining <= 0) {
+    el.textContent = 'TIME\'S UP!';
+    el.classList.add('danger');
+  } else if (remaining <= 120) {
+    el.classList.add('warning');
+  }
+}
+
+// ── SECTIONS ──
+function toggleSection(num) {
+  const section = document.getElementById('section-' + num);
+  if (section.classList.contains('locked')) return;
+  const body = document.getElementById('body-' + num);
+  const chevron = document.getElementById('chevron-' + num);
+  body.classList.toggle('open');
+  chevron.classList.toggle('open', body.classList.contains('open'));
+}
+
+function toggleCheck(section, index) {
+  state.sections[section][index] = !state.sections[section][index];
+  saveState();
+  renderChecks();
+  updateProgress();
+  checkSectionComplete(section);
+}
+
+function isSectionComplete(num) {
+  // For breakfast meeting, section 3 is auto-complete if meeting is on
+  if (num === 3 && state.breakfastMeeting) return true;
+  return state.sections[num].every(v => v);
+}
+
+function checkSectionComplete(num) {
+  if (isSectionComplete(num)) {
+    const section = document.getElementById('section-' + num);
+    section.classList.add('just-completed');
+    setTimeout(() => section.classList.remove('just-completed'), 600);
+    // Unlock next sections
+    unlockSections();
+  }
+}
+
+function unlockSections() {
+  // Section 1 is always unlocked when clocked in
+  // Section 2 unlocks after 1
+  // Section 3 unlocks after 2
+  // Section 4 unlocks after 3 (or 2 if meeting)
+  // Section 5 unlocks after 4
+  // Section 6 unlocks after 5 (independent - Dr. B triggers)
+  // Section 7 unlocks after 6 (independent - Dr. B triggers)
+
+  // For smoother workflow, we unlock more freely after morning prep
+  const unlocked = [1]; // 1 always available
+
+  if (isSectionComplete(1)) unlocked.push(2);
+  if (isSectionComplete(2)) unlocked.push(3);
+  if (isSectionComplete(3) || (state.breakfastMeeting && isSectionComplete(2))) unlocked.push(4);
+  if (isSectionComplete(2)) unlocked.push(4); // Coffee can start after cleaning
+  if (unlocked.includes(4)) unlocked.push(5); // Vitamins go with coffee
+
+  // 6 and 7 are event-driven (Dr. B gets up / finishes vitamins)
+  // They should always be available — not gated behind morning prep
+  unlocked.push(6, 7);
+
+  const morningDone = isSectionComplete(1) && isSectionComplete(2) && 
+    (isSectionComplete(3) || state.breakfastMeeting) && isSectionComplete(4) && isSectionComplete(5);
+  if (morningDone) {
+    document.getElementById('readyBanner').classList.add('visible');
+  } else {
+    document.getElementById('readyBanner').classList.remove('visible');
+  }
+
+  for (let i = 1; i <= 7; i++) {
+    const section = document.getElementById('section-' + i);
+    if (unlocked.includes(i)) {
+      section.classList.remove('locked');
+      if (isSectionComplete(i)) {
+        section.classList.add('completed');
+        section.classList.remove('active');
+      } else {
+        section.classList.add('active');
+        section.classList.remove('completed');
+      }
+    } else {
+      section.classList.add('locked');
+      section.classList.remove('active', 'completed');
+    }
+  }
+}
+
+function calcTotalProgress() {
+  let total = 0;
+  let checked = 0;
+  for (let s = 1; s <= 7; s++) {
+    if (s === 3 && state.breakfastMeeting) {
+      // Skip breakfast counts
+      continue;
+    }
+    total += state.sections[s].length;
+    checked += state.sections[s].filter(v => v).length;
+  }
+  return total > 0 ? Math.round((checked / total) * 100) : 0;
+}
+
+function updateProgress() {
+  const pct = calcTotalProgress();
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '%';
+}
+
+// ── BREAKFAST MEETING ──
+function toggleBreakfastMeeting() {
+  state.breakfastMeeting = !state.breakfastMeeting;
+  saveState();
+  renderBreakfastMeeting();
+  unlockSections();
+  updateProgress();
+}
+
+function renderBreakfastMeeting() {
+  const sw = document.getElementById('meetingSwitch');
+  sw.classList.toggle('active', state.breakfastMeeting);
+  
+  const section3 = document.getElementById('section-3');
+  const title = document.getElementById('section3Title');
+  const sub = document.getElementById('section3Sub');
+  
+  if (state.breakfastMeeting) {
+    title.textContent = 'Breakfast Skipped — Meeting';
+    sub.textContent = 'No breakfast needed — coffee only';
+    section3.style.display = 'none';
+  } else {
+    title.textContent = 'Prepare Breakfast';
+    sub.textContent = 'Yogurt bowl with toppings';
+    section3.style.display = 'block';
+  }
+}
+
+// ── DRIVING ──
+function openDrivingChecklist() {
+  document.getElementById('drivingModal').classList.add('visible');
+  renderDrivingChecks();
+}
+
+function closeDrivingModal() {
+  document.getElementById('drivingModal').classList.remove('visible');
+}
+
+function toggleDriveCheck(idx) {
+  state.driving[idx] = !state.driving[idx];
+  saveState();
+  renderDrivingChecks();
+}
+
+function renderDrivingChecks() {
+  document.querySelectorAll('[data-drive]').forEach(item => {
+    const idx = parseInt(item.dataset.drive);
+    const box = item.querySelector('.check-box');
+    if (state.driving[idx]) {
+      box.classList.add('checked');
+      item.classList.add('done');
+    } else {
+      box.classList.remove('checked');
+      item.classList.remove('done');
+    }
+  });
+}
+
+function resetDrivingChecklist() {
+  state.driving = new Array(15).fill(false);
+  saveState();
+  renderDrivingChecks();
+}
+
+// ── SUPPLY ALERTS ──
+function openSupplyAlert(prefill) {
+  document.getElementById('supplyMessage').value = prefill || '';
+  document.getElementById('supplyModal').classList.add('visible');
+  setTimeout(() => document.getElementById('supplyMessage').focus(), 100);
+}
+
+function closeSupplyModal() {
+  document.getElementById('supplyModal').classList.remove('visible');
+}
+
+function sendSupplyAlert() {
+  const msg = document.getElementById('supplyMessage').value.trim();
+  if (!msg) { alert('Please type a message for Rod.'); return; }
+
+  const fullMsg = `Phil's Alert: ${msg}`;
+  const encoded = encodeURIComponent(fullMsg);
+
+  // iPhone SMS format: sms:number&body=text
+  window.location.href = `sms:5625055600&body=${encoded}`;
+
+  closeSupplyModal();
+}
+
+// ── DAY-SPECIFIC NOTES ──
+function updateDaySpecificItems() {
+  const today = new Date().getDay(); // 0=Sun, 1=Mon, 5=Fri
+  const isMonday = today === 1;
+  const isFriday = today === 5;
+  const isLysolDay = isMonday || isFriday;
+
+  // Vacuum seat - once a week note
+  const vacNote = document.getElementById('vacuumSeatNote');
+  if (isMonday) {
+    vacNote.textContent = '✅ Today is Monday — vacuum the seat today!';
+  } else {
+    vacNote.textContent = 'Once a week — check if it was done this week';
+  }
+
+  // Lysol wipes
+  const lysolNote = document.getElementById('lysolNote');
+  const lysolItem = document.getElementById('lysolItem');
+  if (isLysolDay) {
+    lysolNote.textContent = isMonday ? '✅ Today is Monday — Lysol wipe day!' : '✅ Today is Friday — Lysol wipe day!';
+    lysolItem.style.opacity = '1';
+  } else {
+    lysolNote.textContent = 'Mondays & Fridays only — skip today';
+    lysolItem.style.opacity = '0.5';
+  }
+}
+
+// ── RENDER ──
+function renderChecks() {
+  for (let s = 1; s <= 7; s++) {
+    const items = document.querySelectorAll(`[data-section="${s}"]`);
+    items.forEach(item => {
+      if (item.dataset.index === undefined) return;
+      const idx = parseInt(item.dataset.index);
+      const box = item.querySelector('.check-box');
+      if (state.sections[s][idx]) {
+        box.classList.add('checked');
+        item.classList.add('done');
+      } else {
+        box.classList.remove('checked');
+        item.classList.remove('done');
+      }
+    });
+    const statusEl = document.getElementById('status-' + s);
+    if (statusEl) {
+      statusEl.textContent = `${state.sections[s].filter(v=>v).length}/${state.sections[s].length}`;
+    }
+  }
+}
+
+function renderAll() {
+  // Date
+  const now = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('headerDate').textContent = 
+    `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+
+  // Clock state
+  if (state.clockedIn) {
+    document.getElementById('clockInBtn').style.display = 'none';
+    document.getElementById('clockTimes').style.display = 'flex';
+    document.getElementById('arrivalTime').textContent = formatTime(state.clockInTime);
+    document.getElementById('departureTime').textContent = state.clockOutTime ? formatTime(state.clockOutTime) : '—';
+    document.getElementById('mainChecklist').style.display = 'block';
+    document.getElementById('timerBar').classList.add('visible');
+
+    if (state.clockOutTime) {
+      document.getElementById('clockOutBtn').disabled = true;
+      document.getElementById('clockOutBtn').textContent = '✓ Day Complete';
+      document.getElementById('restartBtn').style.display = 'block';
+      document.getElementById('clockOutSummary').style.display = 'block';
+    } else {
+      document.getElementById('clockOutBtn').disabled = false;
+      document.getElementById('clockOutBtn').textContent = '🌙 Clock Out — End of Day';
+      document.getElementById('restartBtn').style.display = 'none';
+      document.getElementById('clockOutSummary').style.display = 'none';
+    }
+  } else {
+    document.getElementById('clockInBtn').style.display = 'block';
+    document.getElementById('clockTimes').style.display = 'none';
+    document.getElementById('totalHoursRow').style.display = 'none';
+    document.getElementById('mainChecklist').style.display = 'none';
+  }
+
+  // Checks
+  renderChecks();
+  renderBreakfastMeeting();
+  unlockSections();
+  updateProgress();
+  updateDaySpecificItems();
+
+  // Notes
+  document.getElementById('dailyNotes').value = state.notes || '';
+
+  // Auto-open first incomplete section
+  if (state.clockedIn) {
+    for (let s = 1; s <= 7; s++) {
+      const section = document.getElementById('section-' + s);
+      if (!section.classList.contains('locked') && !isSectionComplete(s)) {
+        document.getElementById('body-' + s).classList.add('open');
+        document.getElementById('chevron-' + s).classList.add('open');
+        break;
+      }
+    }
+  }
+}
+
+// ── HISTORY ──
+function toggleHistory() {
+  const panel = document.getElementById('historyPanel');
+  panel.classList.toggle('visible');
+  if (panel.classList.contains('visible')) {
+    renderHistory();
+  }
+}
+
+function renderHistory() {
+  const history = JSON.parse(localStorage.getItem('phil_checklist_history') || '[]');
+  const panel = document.getElementById('historyPanel');
+  
+  if (history.length === 0) {
+    panel.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:20px;">No past days recorded yet.</div>';
+    return;
+  }
+
+  // Calculate weekly total
+  const now = new Date();
+  const weekStart = new Date(now);
+  weekStart.setDate(now.getDate() - now.getDay());
+  weekStart.setHours(0,0,0,0);
+  let weekHours = 0;
+  
+  if (state.clockedIn && state.clockInTime) {
+    const end = state.clockOutTime ? new Date(state.clockOutTime) : new Date();
+    weekHours += (end - new Date(state.clockInTime)) / 3600000;
+  }
+
+  history.forEach(day => {
+    const parts = day.date.split('-');
+    const dayDate = new Date(parts[0], parts[1]-1, parts[2]);
+    if (dayDate >= weekStart) {
+      weekHours += parseFloat(day.totalHours || 0);
+    }
+  });
+
+  let html = `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0 14px;border-bottom:1px solid var(--border);margin-bottom:4px;">
+    <div style="font-size:14px;font-weight:600;color:var(--teal);">This Week Total</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;color:var(--teal);">${weekHours.toFixed(1)} hrs</div>
+  </div>`;
+
+  html += history.slice(0, 30).map(day => `
+    <div class="history-day">
+      <div>
+        <div class="history-day-date">${formatHistoryDate(day.date)}</div>
+        <div class="history-day-times">${formatTime(day.clockIn)} → ${formatTime(day.clockOut)}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:var(--teal);">${day.totalHours || '—'} hrs</div>
+        <div class="history-day-status">${day.completed}% done</div>
+      </div>
+    </div>
+  `).join('');
+
+  panel.innerHTML = html;
+}
+
+function formatHistoryDate(dateStr) {
+  const parts = dateStr.split('-');
+  const d = new Date(parts[0], parts[1]-1, parts[2]);
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${days[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}`;
+}
+
+// ── RESET ──
+function confirmReset() {
+  if (confirm('Reset ALL checklists and clock for today? This cannot be undone.')) {
+    resetState();
+    renderAll();
+  }
+}
+
+// ── INIT ──
+loadState();
+renderAll();
+setInterval(updateLiveTime, 1000);
+setInterval(updateTimer, 1000);
+updateLiveTime();
+updateTimer();
+</script>
+
+</body>
+</html>
